@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="42 85 429 342" width="429" height="342">
+  <g fill="none" stroke="#FEF4EC" stroke-width="42" stroke-linecap="round">
+    <path d="M63 170 H384"/>
+    <path d="M128 342 H449"/>
+  </g>
+  <g fill="#FEF4EC" fill-rule="evenodd">
+    <path d="M384 85
+             A85 85 0 1 1 384 255
+             A85 85 0 1 1 384 85 Z
+             M384 128
+             A42.5 42.5 0 1 0 384 213
+             A42.5 42.5 0 1 0 384 128 Z"/>
+    <path d="M128 257
+             A85 85 0 1 1 128 427
+             A85 85 0 1 1 128 257 Z
+             M128 299.5
+             A42.5 42.5 0 1 0 128 384.5
+             A42.5 42.5 0 1 0 128 299.5 Z"/>
+  </g>
+</svg>
