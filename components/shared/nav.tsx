@@ -70,8 +70,6 @@ const NavContent = () => {
           ))}
         </ul>
       )}
-
-      <div className="w-full h-[0.7px] bg-[#fef4ec49]" />
     </section>
   );
 };
