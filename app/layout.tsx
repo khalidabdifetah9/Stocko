@@ -1,23 +1,25 @@
 import type { Metadata } from "next";
-import {Space_Grotesk,DM_Sans} from "next/font/google";
+import { Space_Grotesk, DM_Sans } from "next/font/google";
+import NavContent from "@/components/shared/nav";
+
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
-  subsets:["latin"],
+  subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700"],
-  variable:"--font-space-grotesk",
-})
+  variable: "--font-space-grotesk",
+});
 
 const dmSans = DM_Sans({
-  subsets:["latin"],
+  subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700"],
-  variable:"--font-dmSans",
-})
-
+  variable: "--font-dmSans",
+});
 
 export const metadata: Metadata = {
   title: "Stocko",
-  description: "Stop losing money to expired stock and unexpected stockouts. Stocko helps independent pharmacies, cosmetics stores, and mini marts in USA.",
+  description:
+    "Stop losing money to expired stock and unexpected stockouts. Stocko helps independent pharmacies, cosmetics stores, and mini marts in USA.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -26,7 +28,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${spaceGrotesk.variable} ${dmSans.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <NavContent />
+
+        {children}
+      </body>
     </html>
   );
 }

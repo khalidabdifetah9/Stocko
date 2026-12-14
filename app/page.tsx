@@ -1,3 +1,8 @@
+import HeroContent from "@/components/home/hero";
 export default function Home() {
-  return <h1 className="text-4xl text-accent font-dmsans">this is the page you are seeing now</h1>;
+  return (
+    <section className="">
+      <HeroContent />
+    </section>
+  );
 }
