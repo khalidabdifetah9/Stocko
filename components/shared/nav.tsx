@@ -8,7 +8,7 @@ const links = [
   { label: "Home", href: "#" },
   { label: "Features", href: "#" },
   { label: "Pricing", href: "#" },
-  { label: "How it work", href: "#" },
+  { label: "How it works", href: "#" },
 ];
 
 const slant = "[clip-path:polygon(0_0,100%_0,94%_100%,6%_100%)]";

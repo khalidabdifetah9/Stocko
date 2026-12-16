@@ -12,7 +12,7 @@ export const WhatAppDoesArray: Feature[] = [
     title: "Expiry tracking",
     description:
       "Every delivery is logged with its batch code and expiry date, then counted down automatically. You see the date months before a shelf sweep finds it.",
-    icon: "/icons/expiry.svg",
+    icon: "/whatitdoes/expired.svg",
     offset: "lg:pt-51",
   },
   {
@@ -20,7 +20,7 @@ export const WhatAppDoesArray: Feature[] = [
     title: "All stock in one place",
     description:
       "Every branch reports into the same list. When Branch 2 is short of an item Branch 1 is sitting on, you move stock instead of buying more.",
-    icon: "/icons/branches.svg",
+    icon: "/whatitdoes/stock.svg",
     offset: "lg:pt-73",
   },
   {
@@ -28,7 +28,7 @@ export const WhatAppDoesArray: Feature[] = [
     title: "SMS messages & digests",
     description:
       "A message grouped by expiry window, so the order you place this week can account for what is about to age out next month.",
-    icon: "/icons/sms.svg",
+    icon: "/whatitdoes/messages.svg",
     offset: "lg:pt-4.5",
   },
   {
@@ -36,7 +36,7 @@ export const WhatAppDoesArray: Feature[] = [
     title: "Low stock reorder alerts",
     description:
       "Set a minimum for each product, per branch. When a fast mover drops below it you are told the same day, before a customer asks for it.",
-    icon: "/icons/low-stock.svg",
+    icon: "/whatitdoes/low-stock.svg",
     offset: "lg:pt-26",
   },
 ];

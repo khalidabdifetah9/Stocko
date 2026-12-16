@@ -23,16 +23,16 @@ const WhoForContent = () => {
         <div className="grid gap-10 md:grid-cols-3 md:gap-7">
           {WhoForArray.map((item) => (
             <div key={item.id}>
-              <div className="relative aspect-[6/5]">
+              <div className="relative aspect-6/5">
                 <Image
                   src={item.img}
                   alt={item.alt}
                   fill
-                  sizes="(min-width: 768px) 33vw, 100vw"
+                  sizes="(min-width: 768px) 80vw, 100vw"
                   className="object-cover"
                 />
               </div>
-              <p className="font-dmsans text-[15px] leading-5 opacity-75 mt-1">
+              <p className="font-dmsans text-[15px] leading-5 opacity-75 mt-5">
                 {item.description}
               </p>
             </div>

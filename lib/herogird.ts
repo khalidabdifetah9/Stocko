@@ -17,12 +17,12 @@ export const GridArray:arrtype[] = [
     },
     {
         id:3,
-        img:"",
-        hasimg:false
+        img:"/hero/grid2.svg",
+        hasimg:true
     },
     {
         id:4,
-        img:"/hero/grid3.avif",
+        img:"/hero/grid3.svg",
         hasimg:true
     },
     {
