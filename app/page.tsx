@@ -3,6 +3,7 @@ import HowItWorksContent from "@/components/home/howItWork";
 import ComparisonContent from "@/components/home/comparison";
 import WhoForContent from "@/components/home/whoItFor";
 import WhatAppDoesContent from "@/components/home/whatAppDoes";
+import PricingContent from "@/components/home/pricing";
 export default function Home() {
   return (
     <section className="">
@@ -16,6 +17,7 @@ export default function Home() {
         <ComparisonContent />
         <WhoForContent />
         <WhatAppDoesContent />
+        <PricingContent />
       </div>
     </section>
   );
