@@ -1,7 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
-import { GridArray } from "@/lib/herogird";
+import HeroGrid from "./HeroGrid";
 import HeroAnimation from "./HeroAnimation";
 
 const HeroContent = () => {
@@ -34,26 +33,8 @@ const HeroContent = () => {
             </Link>
           </div>
         </div>
-        <div className="w-full lg:w-1/2 grid grid-cols-2 border-t lg:border-t-0 lg:border-l border-line">
-          {GridArray.map((grid) => (
-            <div
-              className="aspect-square flex items-center justify-center lg:aspect-auto border-r border-b border-line"
-              key={grid.id}
-            >
-              {grid.hasimg && grid.img && (
-                <div className="relative w-full h-full">
-                  <Image
-                    src={grid.img}
-                    fill
-                    sizes="(min-width:770px),10vw,100vw"
-                    alt={`Grid Image ${grid.id}`}
-                    className="object-contain"
-                  />
-                </div>
-              )}
-            </div>
-          ))}
-        </div>
+
+        <HeroGrid />
       </div>
 
       <HeroAnimation />
