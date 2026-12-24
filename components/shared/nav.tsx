@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -16,6 +16,7 @@ const slant = "[clip-path:polygon(0_0,100%_0,94%_100%,6%_100%)]";
 
 const NavContent = () => {
   const path = usePathname();
+  const route = useRouter();
   const [open, setOpen] = useState(false);
 
   return (
@@ -23,14 +24,14 @@ const NavContent = () => {
       <div className="h-1.5 bg-accent mb-0.5" />
 
       <nav className="px-4 md:px-8 lg:px-15 flex w-full justify-between">
-        <div className="relative h-9 w-24 md:w-30">
+        <Link href={"/"} className="relative h-9 w-24 md:w-30">
           <Image
             src={"/stocko-logo.svg"}
             alt="Logo"
             fill
             className="object-contain"
           />
-        </div>
+        </Link >
 
         <div
           className={`${slant} font-dmsans bg-accent w-28 md:w-96 lg:w-145 md:px-12 lg:px-20`}
@@ -58,7 +59,10 @@ const NavContent = () => {
         </div>
 
         <div>
-          <button className="px-3 md:px-5 h-9 font-dmsans text-sm md:text-[15px] text-forest bg-accent">
+          <button
+            onClick={() => route.push("/contact-us")}
+            className="px-3 md:px-5 h-9 font-dmsans text-sm md:text-[15px] text-forest bg-accent"
+          >
             Contact Us
           </button>
         </div>
