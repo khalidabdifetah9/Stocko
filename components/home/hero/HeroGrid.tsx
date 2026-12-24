@@ -12,7 +12,6 @@ const startPositions = images.map((image) => GridArray.indexOf(image));
 
 const glitchIn = {
   opacity: [0, 1, 0.3, 1, 0.6, 1],
-  x: [-14, 10, -6, 4, -2, 0],
   clipPath: [
     "inset(40% 0% 40% 0%)",
     "inset(10% 0% 70% 0%)",
@@ -25,7 +24,6 @@ const glitchIn = {
 
 const glitchOut = {
   opacity: [1, 0.4, 1, 0.2, 0],
-  x: [0, 8, -10, 14, 0],
   clipPath: [
     "inset(0% 0% 0% 0%)",
     "inset(30% 0% 40% 0%)",

@@ -20,7 +20,7 @@ const HeroContent = () => {
           </p>
           <div className="flex flex-wrap gap-4 md:gap-10 my-5">
             <Link
-              href={""}
+              href={"/register"}
               className="bg-[#FEF4EC] text-forest font-dmsans text-4 py-3 px-5"
             >
               Start a free branch trial

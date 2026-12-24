@@ -1,19 +1,21 @@
 "use client";
 
 import React, { useState } from "react";
+import { usePathname } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 
 const links = [
-  { label: "Home", href: "#" },
-  { label: "Features", href: "#" },
-  { label: "Pricing", href: "#" },
-  { label: "How it works", href: "#" },
+  { label: "Home", href: "/" },
+  { label: "Company", href: "/about" },
+  { label: "Pricing", href: "/pricing" },
+  { label: "How it works", href: "/#how-it-works" },
 ];
 
 const slant = "[clip-path:polygon(0_0,100%_0,94%_100%,6%_100%)]";
 
 const NavContent = () => {
+  const path = usePathname();
   const [open, setOpen] = useState(false);
 
   return (
@@ -36,7 +38,12 @@ const NavContent = () => {
           <ul className="hidden md:flex text-[#0B1D0B] w-full h-full items-center justify-between">
             {links.map((link) => (
               <li key={link.label}>
-                <Link href={link.href}>{link.label}</Link>
+                <Link
+                  className={` opacity-50 ${path === link.href ? "underline opacity-100" : ""}`}
+                  href={link.href}
+                >
+                  {link.label}
+                </Link>
               </li>
             ))}
           </ul>
@@ -52,7 +59,7 @@ const NavContent = () => {
 
         <div>
           <button className="px-3 md:px-5 h-9 font-dmsans text-sm md:text-[15px] text-forest bg-accent">
-            Book a Demo
+            Contact Us
           </button>
         </div>
       </nav>

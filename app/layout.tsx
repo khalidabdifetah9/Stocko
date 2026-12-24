@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import { Space_Grotesk, DM_Sans } from "next/font/google";
-import NavContent from "@/components/shared/nav";
-import FooterContent from "@/components/shared/footer";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -28,11 +26,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${spaceGrotesk.variable} ${dmSans.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
-        <NavContent />
-        {children}
-        <FooterContent />
-      </body>
+      <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );
 }
