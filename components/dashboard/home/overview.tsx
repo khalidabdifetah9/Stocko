@@ -1,0 +1,37 @@
+import OverviewHeader from "./OverviewHeader";
+import ExpiryStatsCard from "./ExpiryStatsCard";
+import BranchStockCard from "./BranchStockCard";
+import ProductsTableSection from "./ProductsTableSection";
+import UpgradeCard from "./UpgradeCard";
+import type { DashboardOverviewData } from "./types";
+
+export default function StoreOverview({ data }: { data: DashboardOverviewData }) {
+  return (
+    <div className="rounded-[28px] min-h-screen w-full bg-[#DDDFD3] p-6 text-[#0B1D0B] lg:px-15 lg:py-8">
+      <OverviewHeader
+        userName={data.userName}
+        userAvatarUrl={data.userAvatarUrl}
+        branches={data.branches}
+        selectedBranch={data.selectedBranch}
+      />
+
+      <h1 className="mt-5 mb-6 text-center text-2xl font-bold tracking-tight">
+        Store Overview
+      </h1>
+
+      <section className="grid grid-cols-1 gap-5 lg:grid-cols-[1.25fr_1fr]">
+        <ExpiryStatsCard expiringCount={data.expiringCount} />
+        <BranchStockCard
+          totalProductsCount={data.totalProductsCount}
+          lowStockCount={data.lowStockCount}
+          expiredCount={data.expiredCount}
+        />
+      </section>
+
+      <section className="mt-4 grid grid-cols-1 gap-5 lg:grid-cols-[1fr_290px]">
+        <ProductsTableSection products={data.products} />
+        <UpgradeCard />
+      </section>
+    </div>
+  );
+}
