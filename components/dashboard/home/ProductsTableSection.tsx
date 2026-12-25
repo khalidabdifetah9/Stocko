@@ -24,7 +24,7 @@ export default function ProductsTableSection({
       <div className="mt-6 max-w-md">
         <div className="relative">
           <Image
-            src="/icons/search.svg"
+            src="/dashboard/search.svg"
             alt=""
             width={16}
             height={16}
@@ -35,7 +35,7 @@ export default function ProductsTableSection({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search"
-            className="w-full rounded-full bg-[#ECEEE3] py-2.5 pr-4 pl-10 text-sm outline-none focus:ring-2 focus:ring-[#A7E68F]"
+            className="w-full rounded-full bg-[#ECEEE3] py-3.5 pr-4 pl-13 text-sm outline-none focus:ring-2 focus:ring-[#A7E68F]"
           />
         </div>
       </div>

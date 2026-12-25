@@ -18,7 +18,7 @@ export default function UpgradeCard() {
 
       <button
         type="button"
-        className="mt-8 w-full rounded-xl bg-[#0B1D0B] py-3 text-sm font-medium text-[#FEF4EC] hover:opacity-90"
+        className="mt-8 w-full rounded-lg bg-[#0B1D0B] py-3 text-sm font-medium text-[#FEF4EC] hover:opacity-90"
       >
         Upgrade Plan
       </button>

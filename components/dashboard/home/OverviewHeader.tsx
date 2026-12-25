@@ -48,7 +48,7 @@ export default function OverviewHeader({
             </span>
           )}
           <span>{userName || "Account"}</span>
-          <Image src="/icons/chevron-down.svg" alt="" width={14} height={14} />
+          <Image src="/dashboard/arrow-down.svg" alt="" width={14} height={14} />
         </button>
 
         <button
@@ -56,7 +56,7 @@ export default function OverviewHeader({
           aria-label="Notifications"
           className="flex h-10 w-10 items-center justify-center rounded-full bg-[#E6E8DC] hover:bg-[#ECEEE3]"
         >
-          <Image src="/icons/bell.svg" alt="Notifications" width={18} height={18} />
+          <Image src="/dashboard/bell.svg" alt="Notifications" width={18} height={18} />
         </button>
       </div>
 
@@ -64,7 +64,7 @@ export default function OverviewHeader({
         <select
           value={branch}
           onChange={(e) => handleChange(e.target.value)}
-          className="appearance-none rounded-full bg-[#E6E8DC] py-2 pr-9 pl-5 text-sm font-medium outline-none hover:bg-[#ECEEE3]"
+          className="appearance-none rounded-full bg-[#E6E8DC] py-3 pr-9 pl-5 text-sm font-medium outline-none hover:bg-[#ECEEE3]"
         >
           <option value="">Select Your Branch</option>
           {branches.map((name) => (
@@ -74,7 +74,7 @@ export default function OverviewHeader({
           ))}
         </select>
         <Image
-          src="/icons/chevron-down.svg"
+          src="/dashboard/arrow-down.svg"
           alt=""
           width={14}
           height={14}
@@ -85,10 +85,10 @@ export default function OverviewHeader({
       <button
         type="button"
         onClick={onCreateBranch}
-        className="inline-flex items-center gap-2 rounded-md bg-[#A7E68F] px-5 py-2.5 text-sm font-medium text-[#0B1D0B] hover:opacity-90"
+        className="inline-flex items-center gap-2 rounded-md bg-[#A7E68F] px-5 py-3 text-sm font-medium text-[#0B1D0B] hover:opacity-90"
       >
         <span>Create a Branch</span>
-        <Image src="/icons/plus-dark.svg" alt="" width={14} height={14} />
+        <Image src="/dashboard/plus.svg" alt="" width={14} height={14} />
       </button>
     </header>
   );

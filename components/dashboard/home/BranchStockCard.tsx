@@ -16,9 +16,9 @@ export default function BranchStockCard({
       <div className="flex items-center justify-between gap-4">
         <button
           type="button"
-          className="inline-flex items-center gap-2 rounded-full bg-[#0B1D0B] px-4 py-2 text-xs font-medium text-[#FEF4EC] hover:opacity-90"
+          className="inline-flex items-center gap-2 rounded-full bg-[#0B1D0B] px-4 py-3 text-sm font-medium text-[#FEF4EC] hover:opacity-90"
         >
-          <Image src="/icons/plus-light.svg" alt="" width={14} height={14} />
+          <Image src="/dashboard/addW.svg" alt="" width={16} height={16} />
           <span>Update Products</span>
         </button>
 
@@ -27,7 +27,7 @@ export default function BranchStockCard({
           aria-label="More options"
           className="flex h-10 w-10 items-center justify-center rounded-full bg-[#0B1D0B] hover:opacity-90"
         >
-          <Image src="/icons/more-dots.svg" alt="" width={18} height={18} />
+          <Image src="/dashboard/more.svg" alt="" width={18} height={18} />
         </button>
       </div>
 
@@ -42,7 +42,7 @@ export default function BranchStockCard({
         <div className="rounded-2xl bg-[#F2ECE6] p-4">
           <div className="flex items-center justify-between text-xs text-[#0B1D0B]/60">
             <span>Low Stock</span>
-            <Image src="/icons/low-stock.svg" alt="" width={16} height={16} />
+            <Image src="/dashboard/low.svg" alt="" width={18} height={18} />
           </div>
           <p className="mt-2 text-2xl font-semibold tabular-nums">
             {lowStockCount !== null ? lowStockCount.toLocaleString() : "—"}
@@ -52,7 +52,7 @@ export default function BranchStockCard({
         <div className="rounded-2xl bg-[#F2ECE6] p-4">
           <div className="flex items-center justify-between text-xs text-[#0B1D0B]/60">
             <span>Expired</span>
-            <Image src="/icons/expired.svg" alt="" width={16} height={16} />
+            <Image src="/dashboard/expired.svg" alt="" width={18} height={18} />
           </div>
           <p className="mt-2 text-2xl font-semibold tabular-nums">
             {expiredCount !== null ? expiredCount.toLocaleString() : "—"}

@@ -6,7 +6,14 @@ const Metadata: Metadata = {
     "Monitor branch inventory, low-stock alerts, and expiring batches with FEFO tracking.",
 };
 const Layout = ({ children }: LayoutProps<"/">) => {
-  return <div>{children}</div>;
+  return (
+    <div className="flex min-h-[100vh]  bg-[#0B1D0B] pt-2">
+      <div className="w-2/13">
+        <Sidebar />
+      </div>
+      <div className="w-11/13 bg-[#DDDFD3] rounded-[28px] ">{children}</div>
+    </div>
+  );
 };
 
 export default Layout;

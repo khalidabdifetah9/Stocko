@@ -54,9 +54,9 @@ export default function ExpiryStatsCard({
           <button
             type="button"
             onClick={onAddProducts}
-            className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#0B1D0B] px-5 py-2.5 text-xs font-medium text-[#FEF4EC] hover:opacity-90"
+            className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#0B1D0B] px-5 py-3 text-sm font-medium text-[#FEF4EC] hover:opacity-90"
           >
-            <Image src="/icons/plus-light.svg" alt="" width={14} height={14} />
+            <Image src="/dashboard/addW.svg" alt="" width={14} height={14} />
             <span>Add Products</span>
           </button>
         </div>
@@ -65,9 +65,9 @@ export default function ExpiryStatsCard({
           type="button"
           aria-label="View expiring products"
           onClick={() => onOpenExpiring?.(days)}
-          className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#A7E68F] hover:scale-105"
+          className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-accent"
         >
-          <Image src="/icons/arrow-up-right.svg" alt="" width={22} height={22} />
+          <Image src="/dashboard/arrow-up-right.svg" alt="" width={35} height={35} />
         </button>
       </div>
     </div>
