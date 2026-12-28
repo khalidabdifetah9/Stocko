@@ -2,16 +2,11 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
 import { authClient } from "@/utils/auth-client";
-import { SignupFields, SignupSteps } from "@/lib/signup";
-import GoogleIcon from "./GoogleIcon";
+import { SignupFields } from "@/lib/signup";
+import AnimatedGradient from "@/components/ui/animatedGradient";
+import GoogleIcon from "../ui/GoogleIcon";
 import Button from "../ui/submitButton";
-
-const accent = "var(--color-accent, #A9E78F)";
-const light = `color-mix(in srgb, ${accent} 60%, white)`;
-const pale = `color-mix(in srgb, ${accent} 30%, white)`;
-const gradient = `linear-gradient(135deg, ${light}, ${accent}, ${pale}, ${accent}, ${light})`;
 
 const inputStyle =
   "w-full rounded-md border border-forest/20 bg-white/50 px-4 font-dmsans text-[15px] outline-none placeholder:text-forest/40 focus:border-forest/60";
@@ -24,7 +19,6 @@ const HandleGoogleSingin = async () => {
 };
 
 const SignUpPage = () => {
-  const reduceMotion = useReducedMotion();
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const route = useRouter();
@@ -60,56 +54,7 @@ const SignUpPage = () => {
   return (
     <main className="grid min-h-screen bg-[#FEF4EC] text-forest lg:grid-cols-[1fr_1.1fr]">
       <div className="flex p-2.5">
-        <motion.div
-          className="flex flex-1 flex-col justify-between gap-16 rounded-4xl px-6 py-10 md:px-15 lg:pt-16 lg:pb-29"
-          style={{ backgroundImage: gradient, backgroundSize: "300% 300%" }}
-          animate={
-            reduceMotion
-              ? {}
-              : { backgroundPosition: ["0% 0%", "100% 100%", "0% 0%"] }
-          }
-          transition={{ duration: 20, ease: "easeInOut", repeat: Infinity }}
-        >
-          <div className="relative">
-            <Link className="underline font-dmsans text-xl" href={"/"}>
-              Back To Home
-            </Link>
-          </div>
-
-          <div>
-            <span className="inline-flex h-12 items-center rounded-full bg-[#FEF4EC]/60 px-7 font-dmsans">
-              Join Us Today
-            </span>
-            <h1 className="font-grotesk text-3xl mt-4">
-              Create you account here
-            </h1>
-            <p className="font-dmsans text-[15px] opacity-75 mt-1">
-              A couple of steps to get your started and everything is on the way
-            </p>
-
-            <div className="mt-20 grid gap-4 sm:grid-cols-3">
-              {SignupSteps.map((step) => (
-                <div
-                  key={step.id}
-                  className={`flex h-28 flex-col justify-between rounded-2xl p-4 sm:h-38 ${
-                    step.id === 1 ? "bg-[#FEF4EC]" : "bg-[#FEF4EC]/30"
-                  }`}
-                >
-                  <span
-                    className={`flex size-8 items-center justify-center rounded-full font-dmsans text-sm ${
-                      step.id === 1 ? "bg-accent" : "bg-accent/40"
-                    }`}
-                  >
-                    {step.id}
-                  </span>
-                  <p className="font-dmsans text-[15px] max-w-26">
-                    {step.label}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </motion.div>
+        <AnimatedGradient />
       </div>
 
       <div className="flex justify-center px-4 py-12 lg:px-10 lg:pt-23">
@@ -139,13 +84,14 @@ const SignUpPage = () => {
               or with email
               <span className="h-px flex-1 bg-forest/40" />
             </div>
-
-            
           </div>
 
           <form className="mt-5 flex flex-col gap-7" onSubmit={HandleSignUp}>
             {error && (
-              <p role="alert" className="font-dmsans text-[12px] text-red-500/90">
+              <p
+                role="alert"
+                className="font-dmsans text-[12px] text-red-500/90"
+              >
                 {error}
               </p>
             )}

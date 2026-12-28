@@ -1,7 +1,7 @@
 "use client";
 import React, { useState } from "react";
 import Link from "next/link";
-import GoogleIcon from "./GoogleIcon";
+import GoogleIcon from "../ui/GoogleIcon";
 import { authClient } from "@/utils/auth-client";
 import { useRouter } from "next/navigation";
 import Button from "../ui/submitButton";
