@@ -7,7 +7,7 @@ import type { DashboardOverviewData } from "./types";
 
 export default function StoreOverview({ data }: { data: DashboardOverviewData }) {
   return (
-    <div className="min-h-full font-dmsans w-full overflow-scroll p-6 text-[#0B1D0B] lg:px-15 lg:py-8">
+    <div className="min-h-full font-dmsans w-full overflow-scroll p-6 text-[#0B1D0B] lg:px-15 lg:py-5">
       <OverviewHeader
         userName={data.userName}
         userAvatarUrl={data.userAvatarUrl}

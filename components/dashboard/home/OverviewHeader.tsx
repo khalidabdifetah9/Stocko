@@ -32,7 +32,7 @@ export default function OverviewHeader({
       <div className="flex items-center gap-3">
         <button
           type="button"
-          className="flex items-center gap-2.5 rounded-full bg-[#E6E8DC] py-1 pr-3 pl-1 text-sm font-medium hover:bg-[#ECEEE3]"
+          className="flex items-center gap-2.5 rounded-full bg-[#E6E8DC] py-1.5 pr-4 pl-1 text-sm font-medium hover:bg-[#ECEEE3]"
         >
           {userAvatarUrl ? (
             <Image
@@ -40,10 +40,10 @@ export default function OverviewHeader({
               alt={userName || "User avatar"}
               width={32}
               height={32}
-              className="h-8 w-8 rounded-full object-cover"
+              className="h-9 w-9 rounded-full object-cover"
             />
           ) : (
-            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#0B1D0B]/10 text-xs font-semibold">
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#0B1D0B]/10 text-xs font-semibold">
               {userName ? userName.charAt(0).toUpperCase() : "—"}
             </span>
           )}

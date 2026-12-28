@@ -7,11 +7,11 @@ const Metadata: Metadata = {
 };
 const Layout = ({ children }: LayoutProps<"/">) => {
   return (
-    <div className="flex min-h-[100vh]  bg-[#0B1D0B] pt-2">
-      <div className="w-2/13">
+    <div className="flex min-h-screen   bg-[#0B1D0B] pt-2">
+      <div className="w-2/13 fixed h-screen left-0 shrink-0 overflow-y-auto">
         <Sidebar />
       </div>
-      <div className="w-11/13 bg-[#DDDFD3] rounded-[28px] ">{children}</div>
+      <div className="w-11/13 bg-[#DDDFD3] ml-[15.5vw] rounded-[28px]  ">{children}</div>
     </div>
   );
 };

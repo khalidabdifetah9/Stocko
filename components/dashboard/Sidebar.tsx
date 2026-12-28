@@ -14,8 +14,8 @@ const NAV_GROUPS = [
         icon: "/dashboard/add.svg",
       },
       {
-        label: "Edit Products",
-        href: "/dashboard/edit-products",
+        label: "Products",
+        href: "/dashboard/products",
         icon: "/dashboard/edit.svg",
       },
     ],
@@ -46,7 +46,7 @@ export default function Sidebar() {
   const pathname = usePathname();
 
   return (
-    <aside className="flex w-full font-dmsans shrink-0 flex-col items-center justify-between py-8 text-[#FEF4EC]">
+    <aside className="flex w-full  h-full font-dmsans shrink-0 flex-col  items-center justify-between py-5 text-[#FEF4EC]">
       <div className="flex w-full flex-col gap-6 px-4">
         <Link href="/dashboard" className="relative w-30 h-20">
           <Image
