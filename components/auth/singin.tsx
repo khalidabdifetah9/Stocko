@@ -1,27 +1,68 @@
 "use client";
-
+import { motion, useReducedMotion } from "framer-motion";
 import React, { useState } from "react";
 import Link from "next/link";
 import GoogleIcon from "./GoogleIcon";
+import { authClient } from "@/utils/auth-client";
+import { useRouter } from "next/navigation";
 
 const inputStyle =
   "h-11 w-full rounded-md border border-forest/20 bg-white/50 px-4 font-dmsans text-[15px] outline-none placeholder:text-forest/40 focus:border-forest/60";
 
 const SignInPage = () => {
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+  const route = useRouter();
+  const reduceMotion = useReducedMotion();
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const formdata = new FormData(e.currentTarget);
+    const email = String(formdata.get("email") ?? "").trim();
+    const password = String(formdata.get("password") ?? "");
+
+    if (!/^\S+@\S+\.\S+$/.test(email)) {
+      setError("Please enter a valid email address.");
+      return;
+    }
+    if (!password) {
+      setError("Please enter your password.");
+      return;
+    }
+    setLoading(true);
     setError("");
+    try {
+      const { error } = await authClient.signIn.email({
+        email: email,
+        password: password,
+      });
+      if (error) {
+        setError(error.message || "Incorrect email or password.");
+        return;
+      }
+      route.replace("/dashboard");
+    } catch {
+      setError("Unable to reach the server. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  };
 
-    // Backend later: send the email and password here.
-    // If they are wrong, show it with:
-    // setError("The email or password is wrong. Check them and try again.");
+  const handleGoogle = async () => {
+    await authClient.signIn.social({
+      provider: "google",
+      callbackURL: "/dashboard",
+    });
   };
 
   return (
     <main className="min-h-screen relative bg-[#FEF4EC] lg:pt-[12vh] text-forest">
-        <Link href={"/"} className="underline left-17 top-10 absolute font-dmsans text-xl text-forest">Back To Home</Link>
+      <Link
+        href={"/"}
+        className="underline left-17 top-10 absolute font-dmsans text-xl text-forest"
+      >
+        Back To Home
+      </Link>
       <div className="flex items-center justify-center px-4 py-12 lg:px-10">
         <div className="w-full max-w-116">
           <div className="flex flex-col items-center gap-4">
@@ -35,7 +76,8 @@ const SignInPage = () => {
 
             <button
               type="button"
-              className="flex h-12 w-full max-w-77 items-center justify-center gap-2 rounded-md bg-white/80 font-dmsans text-[15px]"
+              onClick={handleGoogle}
+              className="flex h-12 w-full max-w-77 items-center cursor-pointer justify-center gap-2 rounded-md bg-white/80 font-dmsans text-[15px]"
             >
               <GoogleIcon />
               Sign in with Google
@@ -98,9 +140,26 @@ const SignInPage = () => {
 
             <button
               type="submit"
-              className="h-12 w-full rounded-md bg-accent font-dmsans text-[15px]"
+              disabled={loading}
+              aria-busy={loading}
+              className="relative h-12 w-full overflow-hidden rounded-md bg-accent font-dmsans text-[15px] disabled:cursor-wait"
             >
-              Sign in
+              {loading && !reduceMotion && (
+                <motion.span
+                  className="absolute inset-y-0 left-0 w-1/3 bg-linear-to-r from-transparent via-white/50 to-transparent"
+                  initial={{ x: "-100%" }}
+                  animate={{ x: "300%" }}
+                  transition={{
+                    duration: 1.4,
+                    ease: "easeInOut",
+                    repeat: Infinity,
+                  }}
+                />
+              )}
+
+              <span className="relative">
+                {loading ? "Signing in" : "Sign in"}
+              </span>
             </button>
           </form>
         </div>
