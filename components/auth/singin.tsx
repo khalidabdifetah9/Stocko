@@ -1,10 +1,10 @@
 "use client";
-import { motion, useReducedMotion } from "framer-motion";
 import React, { useState } from "react";
 import Link from "next/link";
 import GoogleIcon from "./GoogleIcon";
 import { authClient } from "@/utils/auth-client";
 import { useRouter } from "next/navigation";
+import Button from "../ui/submitButton";
 
 const inputStyle =
   "h-11 w-full rounded-md border border-forest/20 bg-white/50 px-4 font-dmsans text-[15px] outline-none placeholder:text-forest/40 focus:border-forest/60";
@@ -13,8 +13,6 @@ const SignInPage = () => {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const route = useRouter();
-  const reduceMotion = useReducedMotion();
-
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const formdata = new FormData(e.currentTarget);
@@ -138,29 +136,11 @@ const SignInPage = () => {
               </p>
             )}
 
-            <button
-              type="submit"
-              disabled={loading}
-              aria-busy={loading}
-              className="relative h-12 w-full overflow-hidden rounded-md bg-accent font-dmsans text-[15px] disabled:cursor-wait"
-            >
-              {loading && !reduceMotion && (
-                <motion.span
-                  className="absolute inset-y-0 left-0 w-1/3 bg-linear-to-r from-transparent via-white/50 to-transparent"
-                  initial={{ x: "-100%" }}
-                  animate={{ x: "300%" }}
-                  transition={{
-                    duration: 1.4,
-                    ease: "easeInOut",
-                    repeat: Infinity,
-                  }}
-                />
-              )}
-
-              <span className="relative">
-                {loading ? "Signing in" : "Sign in"}
-              </span>
-            </button>
+            <Button
+              loading={loading}
+              label={"Sign In"}
+              LoadingLable={"Signing in"}
+            />
           </form>
         </div>
       </div>

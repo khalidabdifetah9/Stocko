@@ -18,4 +18,10 @@ export const auth = betterAuth({
     autoSignIn: true,
     minPasswordLength: 8,
   },
+  user: {
+    additionalFields: {
+      phone: { type: "string", required: false },
+      gender: { type: "string", required: false },
+    },
+  },
 });

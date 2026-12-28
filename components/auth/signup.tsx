@@ -1,9 +1,12 @@
 "use client";
-
+import { useState } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
+import { authClient } from "@/utils/auth-client";
 import { SignupFields, SignupSteps } from "@/lib/signup";
 import GoogleIcon from "./GoogleIcon";
+import Button from "../ui/submitButton";
 
 const accent = "var(--color-accent, #A9E78F)";
 const light = `color-mix(in srgb, ${accent} 60%, white)`;
@@ -13,9 +16,46 @@ const gradient = `linear-gradient(135deg, ${light}, ${accent}, ${pale}, ${accent
 const inputStyle =
   "w-full rounded-md border border-forest/20 bg-white/50 px-4 font-dmsans text-[15px] outline-none placeholder:text-forest/40 focus:border-forest/60";
 
+const HandleGoogleSingin = async () => {
+  await authClient.signIn.social({
+    provider: "google",
+    callbackURL: "/dashboard",
+  });
+};
 
 const SignUpPage = () => {
   const reduceMotion = useReducedMotion();
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+  const route = useRouter();
+
+  const HandleSignUp = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+    const data = new FormData(e.currentTarget);
+    setLoading(true);
+    setError("");
+    try {
+      const { error } = await authClient.signUp.email({
+        name: String(data.get("name")).trim(),
+        email: String(data.get("email")).trim(),
+        password: String(data.get("password")).trim(),
+        ...{
+          phone: String(data.get("phone")).trim(),
+          gender: String(data.get("gender")).trim(),
+        },
+      });
+      if (error) {
+        setError(error.message || "Invalid data please check your info");
+        return;
+      }
+      route.replace("/dashboard");
+    } catch {
+      setError("Something Went Wrong");
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <main className="grid min-h-screen bg-[#FEF4EC] text-forest lg:grid-cols-[1fr_1.1fr]">
@@ -87,7 +127,8 @@ const SignUpPage = () => {
 
             <button
               type="button"
-              className="flex h-9 w-full max-w-77 items-center justify-center gap-2 rounded-md bg-white/60 font-dmsans text-[15px]"
+              onClick={HandleGoogleSingin}
+              className="flex h-11 cursor-pointer w-full max-w-77 items-center justify-center gap-2 rounded-md bg-white/60 font-dmsans text-[15px]"
             >
               <GoogleIcon />
               Sign up with Google
@@ -98,12 +139,16 @@ const SignUpPage = () => {
               or with email
               <span className="h-px flex-1 bg-forest/40" />
             </div>
+
+            
           </div>
 
-          <form
-            className="mt-5 flex flex-col gap-7"
-            onSubmit={(event) => event.preventDefault()}
-          >
+          <form className="mt-5 flex flex-col gap-7" onSubmit={HandleSignUp}>
+            {error && (
+              <p role="alert" className="font-dmsans text-[12px] text-red-500/90">
+                {error}
+              </p>
+            )}
             {SignupFields.map((field) => (
               <div key={field.id}>
                 <label
@@ -157,12 +202,11 @@ const SignUpPage = () => {
               </div>
             </div>
 
-            <button
-              type="submit"
-              className="h-12 w-full rounded-md bg-accent font-dmsans text-[15px]"
-            >
-              Create account
-            </button>
+            <Button
+              loading={loading}
+              label={"Create an account"}
+              LoadingLable={"Create Account..."}
+            />
           </form>
 
           <p className="mt-4 text-center font-dmsans text-[13px] opacity-75">
