@@ -14,7 +14,7 @@ const inputStyle =
 const HandleGoogleSingin = async () => {
   await authClient.signIn.social({
     provider: "google",
-    callbackURL: "/dashboard",
+    callbackURL: "/callback",
   });
 };
 
@@ -43,7 +43,7 @@ const SignUpPage = () => {
         setError(error.message || "Invalid data please check your info");
         return;
       }
-      route.replace("/dashboard");
+      route.replace("/callback");
     } catch {
       setError("Something Went Wrong");
     } finally {

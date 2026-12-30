@@ -38,7 +38,7 @@ const SignInPage = () => {
         setError(error.message || "Incorrect email or password.");
         return;
       }
-      route.replace("/dashboard");
+      route.replace("/callback");
     } catch {
       setError("Unable to reach the server. Please try again.");
     } finally {
@@ -49,7 +49,7 @@ const SignInPage = () => {
   const handleGoogle = async () => {
     await authClient.signIn.social({
       provider: "google",
-      callbackURL: "/dashboard",
+      callbackURL: "/callback",
     });
   };
 
