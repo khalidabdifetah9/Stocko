@@ -54,14 +54,14 @@ const SignInPage = () => {
   };
 
   return (
-    <main className="min-h-screen relative bg-[#FEF4EC] lg:pt-[12vh] text-forest">
+    <main className="min-h-screen  relative bg-[#FEF4EC] pt-[3vh] lg:pt-[12vh] text-forest">
       <Link
         href={"/"}
-        className="underline left-17 top-10 absolute font-dmsans text-xl text-forest"
+        className="underline left-3 lg:left-17 lg:top-10 absolute font-dmsans lg:text-xl text-sm text-forest"
       >
         Back To Home
       </Link>
-      <div className="flex items-center justify-center px-4 py-12 lg:px-10">
+      <div className="flex items-center justify-center py-20 px-4 lg:py-12 lg:px-10">
         <div className="w-full max-w-116">
           <div className="flex flex-col items-center gap-4">
             <h1 className="font-grotesk text-[32px] leading-[1.2]">Sign in</h1>

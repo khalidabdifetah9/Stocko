@@ -14,7 +14,7 @@ const Button = ({ loading, label, LoadingLable }: buttonprops) => {
         type="submit"
         disabled={loading}
         aria-busy={loading}
-        className="relative h-12 w-full overflow-hidden rounded-md bg-accent font-dmsans text-[15px] disabled:cursor-wait"
+        className="relative h-12 w-full cursor-pointer overflow-hidden rounded-md bg-accent font-dmsans text-[15px] disabled:cursor-wait"
       >
         {loading && !reduceMotion && (
           <motion.span
