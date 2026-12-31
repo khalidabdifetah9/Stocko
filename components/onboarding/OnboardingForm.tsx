@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Button from "@/components/ui/submitButton";
-
+import { useRouter } from "next/navigation";
 const inputStyle =
   "h-11 w-full rounded-md border border-forest/20 bg-white/50 px-4 font-dmsans text-[15px] outline-none placeholder:text-forest/40 focus:border-forest/60";
 
@@ -17,15 +17,16 @@ const SECTORS = [
 ] as const;
 
 export default function OnboardingForm({ needsPhone }: OnboardingFormProps) {
-  const [storeName, setStoreName] = useState("");
-  const [sector, setSector] = useState("pharmacy");
-  const [phone, setPhone] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [isPending, setIsPending] = useState(false);
+  const route = useRouter();
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setError(null);
+    const formdata = new FormData(e.currentTarget);
+    const storeName = String(formdata.get("storeName")).trim();
+    const sector = String(formdata.get("sector")).trim();
+    const phone = String(formdata.get("phone")).trim();
 
     if (!storeName.trim()) {
       setError("Please enter your store name.");
@@ -38,9 +39,23 @@ export default function OnboardingForm({ needsPhone }: OnboardingFormProps) {
     }
 
     setIsPending(true);
-
+    setError(null);
     try {
-      console.log({ storeName, sector, phone: needsPhone ? phone : undefined });
+      const res = await fetch("/api/onboarding", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          storeName,
+          sector,
+          phone: needsPhone ? phone : undefined,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setError(data?.error ?? "Something went wrong. Please try again.");
+        return;
+      }
+      route.replace("/dashboard/home");
     } catch {
       setError("Something went wrong. Please try again.");
     } finally {
@@ -59,9 +74,8 @@ export default function OnboardingForm({ needsPhone }: OnboardingFormProps) {
         </label>
         <input
           id="storeName"
+          name="storeName"
           type="text"
-          value={storeName}
-          onChange={(e) => setStoreName(e.target.value)}
           placeholder="e.g. Selam Pharmacy"
           required
           className={inputStyle}
@@ -77,8 +91,7 @@ export default function OnboardingForm({ needsPhone }: OnboardingFormProps) {
         </label>
         <select
           id="sector"
-          value={sector}
-          onChange={(e) => setSector(e.target.value)}
+          name="sector"
           className={`${inputStyle} h-12 appearance-none`}
         >
           {SECTORS.map((item) => (
@@ -99,9 +112,8 @@ export default function OnboardingForm({ needsPhone }: OnboardingFormProps) {
           </label>
           <input
             id="phone"
+            name="phone"
             type="tel"
-            value={phone}
-            onChange={(e) => setPhone(e.target.value)}
             placeholder="+251 9XX XXX XXX"
             required
             className={inputStyle}
